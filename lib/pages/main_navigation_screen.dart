@@ -1,10 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'habits_page.dart';
 import 'home_page.dart';
-import 'health_page.dart';
+import 'statistics_page.dart';
 
 class MainNavigationScreen extends StatefulWidget {
-  const MainNavigationScreen({super.key});
+  const MainNavigationScreen({
+    super.key,
+    required this.isDarkMode,
+    required this.onDarkModeChanged,
+  });
+
+  final bool isDarkMode;
+  final ValueChanged<bool> onDarkModeChanged;
 
   @override
   State<MainNavigationScreen> createState() => _MainNavigationScreenState();
@@ -13,16 +20,19 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _currentIndex = 1;
 
-  final List<Widget> _pages = const [
-    HabitsPage(),
-    HomePage(),
-    HealthPage(),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final pages = [
+      const HabitsPage(),
+      HomePage(
+        isDarkMode: widget.isDarkMode,
+        onDarkModeChanged: widget.onDarkModeChanged,
+      ),
+      const StatisticsPage(),
+    ];
+
     return Scaffold(
-      body: _pages[_currentIndex],
+      body: pages[_currentIndex],
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(16.0),
         child: ClipRRect(
