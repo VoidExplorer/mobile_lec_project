@@ -44,8 +44,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                 label: 'Home',
               ),
               NavigationDestination(
-                icon: Icon(Icons.favorite),
-                label: 'Health',
+                icon: Icon(Icons.query_stats),
+                label: 'Statistics',
               ),
             ],
           ),
