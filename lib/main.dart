@@ -3,10 +3,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'db/database_factory_initializer.dart';
 import 'pages/main_navigation_screen.dart';
+import 'services/notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDatabaseFactory();
+  await NotificationService.instance.init();
   runApp(const MyApp());
 }
 
